@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Results | Online Examination System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #f3f6f4;
+            color: #20352a;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .header {
+            background: #174b35;
+            color: white;
+            padding: 28px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-top: 0;
+        }
+
+        .result-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .result-card h2 {
+            margin-top: 0;
+            color: #174b35;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .passed {
+            background: #d9f5e3;
+            color: #14733c;
+        }
+
+        .failed {
+            background: #ffe0e0;
+            color: #b42318;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #174b35;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .button:hover {
+            background: #246b4b;
+        }
+
+        .details {
+            line-height: 1.9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <a href="/dashboard" class="button">← Back to Dashboard</a>
+
+    <div class="header">
+        <h1>My Examination Results</h1>
+        <p>
+            Welcome,
+            <strong th:text="${student.name}">Student</strong>!
+        </p>
+        <p>View your examination performance and previous attempts.</p>
+    </div>
+
+    <div th:if="${#lists.isEmpty(results)}" class="empty">
+        <h2>No Results Available</h2>
+        <p>You haven't submitted any examinations yet.</p>
+        <a href="/exams" class="button">View Examinations</a>
+    </div>
+
+    <div th:each="result : ${results}" class="result-card">
+
+        <h2 th:text="${result.examName}">Java Fundamentals</h2>
+
+        <div class="details">
+
+            <p>
+                <strong>Subject:</strong>
+                <span th:text="${result.subject}"></span>
+            </p>
+
+            <p>
+                <strong>Student USN:</strong>
+                <span th:text="${result.studentUsn}"></span>
+            </p>
+
+            <p>
+                <strong>Score:</strong>
+                <span th:text="${result.score}"></span> /
+                <span th:text="${result.totalQuestions}"></span>
+            </p>
+
+            <p>
+                <strong>Attempted:</strong>
+                <span th:text="${result.attempted}"></span>
+            </p>
+
+            <p>
+                <strong>Percentage:</strong>
+                <span th:text="${#numbers.formatDecimal(result.percentage, 1, 2)}"></span>%
+            </p>
+
+            <p>
+                <strong>Submitted:</strong>
+                <span th:text="${#temporals.format(result.submittedAt, 'dd-MM-yyyy HH:mm')}"></span>
+            </p>
+
+        </div>
+
+        <span class="status"
+              th:classappend="${result.passed} ? ' passed' : ' failed'"
+              th:text="${result.passed} ? 'PASSED' : 'FAILED'">
+            PASSED
+        </span>
+
+    </div>
+
+    <a href="/exams" class="button">Back to Examinations</a>
+
+</div>
+
+</body>
+</html>

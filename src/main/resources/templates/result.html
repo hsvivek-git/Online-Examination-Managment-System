@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Examination Result</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 8%;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 90%;
+            margin: 60px auto;
+        }
+
+        .result-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .result-card h1 {
+            color: #172554;
+            margin-bottom: 15px;
+        }
+
+        .exam-name {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .score {
+            font-size: 58px;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 20px 0;
+        }
+
+        .percentage {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .details {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            line-height: 2;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        .pass {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .fail {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 30px;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Online Examination System</h2>
+</header>
+
+<div class="container">
+    <a href="/dashboard" class="button">← Back to Dashboard</a>
+
+    <div class="result-card">
+
+        <h1>Examination Completed!</h1>
+
+        <p class="exam-name"
+           th:text="${exam.examName}">
+            Java Fundamentals
+        </p>
+
+        <p>Your Final Score</p>
+
+        <div class="score">
+            <span th:text="${score}">4</span>
+            /
+            <span th:text="${totalQuestions}">5</span>
+        </div>
+
+        <div class="percentage">
+            <span th:text="${#numbers.formatDecimal(percentage, 1, 2)}">
+                80.00
+            </span>%
+        </div>
+
+        <div class="details">
+
+            <p>
+                <strong>Subject:</strong>
+                <span th:text="${exam.subject}">Java Programming</span>
+            </p>
+
+            <p>
+                <strong>Total Questions:</strong>
+                <span th:text="${totalQuestions}">5</span>
+            </p>
+
+            <p>
+                <strong>Attempted:</strong>
+                <span th:text="${attempted}">5</span>
+            </p>
+
+            <p>
+                <strong>Correct Answers:</strong>
+                <span th:text="${score}">4</span>
+            </p>
+
+            <p>
+                <strong>Incorrect / Unanswered:</strong>
+                <span th:text="${totalQuestions - score}">1</span>
+            </p>
+
+        </div>
+
+        <div th:if="${passed}" class="status pass">
+            PASSED
+        </div>
+
+        <div th:unless="${passed}" class="status fail">
+            FAILED
+        </div>
+
+        <br>
+
+        <a href="/exams" class="button">
+            Back to Examinations
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    Group 23 | Online Examination Management System
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Exams</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 8%;
+        }
+
+        .container {
+            width: 84%;
+            max-width: 1000px;
+            margin: 45px auto;
+        }
+
+        h1 {
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .exam-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .exam-card h2 {
+            color: #172554;
+            margin-bottom: 12px;
+        }
+
+        .exam-card p {
+            color: #64748b;
+            margin: 8px 0;
+        }
+
+        .button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            color: #64748b;
+            text-align: center;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Online Examination System</h2>
+</header>
+
+<div class="container">
+    <a href="/dashboard" class="button">← Back to Dashboard</a>
+
+    <h1>Available Examinations</h1>
+    <p class="subtitle">Choose an examination to test your knowledge.</p>
+
+    <div th:if="${#lists.isEmpty(exams)}" class="empty">
+        <h2>No examinations available</h2>
+        <p>Examinations will appear here once they are added.</p>
+    </div>
+
+    <div th:each="exam : ${exams}" class="exam-card">
+
+        <h2 th:text="${exam.examName}">Exam Name</h2>
+
+        <p>
+            Subject:
+            <strong th:text="${exam.subject}">Subject</strong>
+        </p>
+
+        <p>
+            Duration:
+            <strong th:text="${exam.duration}">30</strong> minutes
+        </p>
+
+        <p>
+            Total Questions:
+            <strong th:text="${exam.totalQuestions}">10</strong>
+        </p>
+
+        <a th:href="@{/exam/{id}(id=${exam.id})}" class="button">
+            Start Examination
+        </a>
+
+    </div>
+
+    <a href="/register" class="back">Back to Registration</a>
+
+</div>
+
+</body>
+</html>

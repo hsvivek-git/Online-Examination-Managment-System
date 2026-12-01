@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #14243d;
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            width: 85%;
+            max-width: 400px;
+            text-align: center;
+            border-radius: 16px;
+        }
+
+        h1 {
+            color: #16834b;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #2457d6;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>Registration Successful!</h1>
+
+    <p>Welcome to the Online Examination System.</p>
+
+    <p>
+        Student Name:
+        <strong th:text="${student.name}"></strong>
+    </p>
+
+    <p>
+        USN:
+        <strong th:text="${student.usn}"></strong>
+    </p>
+
+    <a href="/register">Back to Registration</a>
+
+</div>
+
+</body>
+</html>

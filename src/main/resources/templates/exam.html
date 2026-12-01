@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Online Examination</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .timer {
+            background: #dc2626;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 90%;
+            margin: 35px auto;
+        }
+
+        .exam-info {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .exam-info h1 {
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .question-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .question-card h3 {
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .option {
+            display: block;
+            padding: 12px;
+            margin: 10px 0;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #eff6ff;
+            border-color: #2563eb;
+        }
+
+        .option input {
+            margin-right: 10px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px 0 40px;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px 5%;
+                gap: 10px;
+            }
+
+            header h2 {
+                font-size: 16px;
+            }
+
+            .timer {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Online Examination System</h2>
+    <div class="timer">
+        Time Left: <span id="time">10:00</span>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="exam-info">
+        <h1 th:text="${exam.examName}">Java Fundamentals</h1>
+
+        <p>
+            Subject:
+            <strong th:text="${exam.subject}">Java Programming</strong>
+        </p>
+
+        <p>
+            Total Questions:
+            <strong th:text="${#lists.size(questions)}">5</strong>
+        </p>
+
+        <p>Each correct answer carries 1 mark.</p>
+    </div>
+
+    <form id="examForm"
+          th:action="@{/exam/{id}/submit(id=${exam.id})}"
+          method="post">
+
+        <div th:each="question, stat : ${questions}"
+             class="question-card">
+
+            <h3>
+                <span th:text="${stat.count}">1</span>.
+                <span th:text="${question.questionText}">
+                    Question text
+                </span>
+            </h3>
+
+            <label class="option">
+                <input type="radio"
+                       th:name="${'q_' + question.id}"
+                       value="A">
+                <span th:text="${question.optionA}">Option A</span>
+            </label>
+
+            <label class="option">
+                <input type="radio"
+                       th:name="${'q_' + question.id}"
+                       value="B">
+                <span th:text="${question.optionB}">Option B</span>
+            </label>
+
+            <label class="option">
+                <input type="radio"
+                       th:name="${'q_' + question.id}"
+                       value="C">
+                <span th:text="${question.optionC}">Option C</span>
+            </label>
+
+            <label class="option">
+                <input type="radio"
+                       th:name="${'q_' + question.id}"
+                       value="D">
+                <span th:text="${question.optionD}">Option D</span>
+            </label>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Submit Examination
+        </button>
+
+    </form>
+
+</div>
+
+<script th:inline="javascript">
+
+   let remainingSeconds = /*[[${exam.duration * 60}]]*/ 600;
+
+    let submitted = false;
+
+    const timerDisplay =
+        document.getElementById("time");
+
+    const examForm =
+        document.getElementById("examForm");
+
+    function updateTimer() {
+
+        let minutes =
+            Math.floor(remainingSeconds / 60);
+
+        let seconds =
+            remainingSeconds % 60;
+
+        timerDisplay.textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+        if (remainingSeconds <= 0) {
+
+            if (!submitted) {
+                submitted = true;
+                alert("Time is over! Your exam will be submitted.");
+                examForm.submit();
+            }
+
+            return;
+        }
+
+        remainingSeconds--;
+    }
+
+    updateTimer();
+
+    const countdown = setInterval(function() {
+
+        if (submitted) {
+            clearInterval(countdown);
+            return;
+        }
+
+        updateTimer();
+
+        if (remainingSeconds < 0) {
+            clearInterval(countdown);
+        }
+
+    }, 1000);
+
+    examForm.addEventListener("submit", function(event) {
+
+        if (submitted) {
+            event.preventDefault();
+            return;
+        }
+
+        submitted = true;
+        clearInterval(countdown);
+
+    });
+
+</script>
+
+</body>
+</html>

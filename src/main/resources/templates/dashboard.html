@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Online Examination System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 22px;
+        }
+
+        .container {
+            width: 84%;
+            max-width: 1100px;
+            margin: 45px auto;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #64748b;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            margin-bottom: 15px;
+            color: #172554;
+        }
+
+        .card p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 13px 24px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 92%;
+            }
+
+            header {
+                padding: 20px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Online Examination System</h2>
+    <span>Student Portal</span>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Welcome, <span th:text="${student.name}">Student</span>!</h1>
+        <p>Your examination journey starts here.</p>
+    </div>
+
+    <div class="card">
+        <h2>Student Dashboard</h2>
+        <p>
+            Welcome to your online examination portal.
+            You can access examinations, attempt multiple-choice
+            questions and view your results here.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Available Examinations</h2>
+        <p>
+            Check your available examinations and get ready
+            to test your knowledge.
+        </p>
+
+        <a href="/exams" class="button">View Examinations</a>
+    </div>
+
+    <div class="card">
+        <h2>My Results</h2>
+        <p>
+            Your examination scores and performance
+            will be available here after submission.
+        </p>
+
+        <a href="/results" class="button">View Results</a>
+    </div>
+
+</div>
+
+<footer>
+    Group 23 | Online Examination Management System
+</footer>
+
+</body>
+</html>
